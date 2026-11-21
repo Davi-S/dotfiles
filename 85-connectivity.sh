@@ -15,20 +15,21 @@ AddPackage impala # TUI for managing wifi
 # services).
 # AddPackage iwd # Internet Wireless Daemon
 # iwd is already added in the `20-base.sh` file.
+# Saved Wi-Fi networks. The enterprise networks (*.8021x) are not tracked because
+# they have my university account login and this repository is public. See the
+# "Secrets" section in 00-ignore.sh
 CopyFile /var/lib/iwd/126-5G.psk 600
 CopyFile /var/lib/iwd/=484644445f322e3447.psk 600
-CopyFile /var/lib/iwd/C3SL.8021x
+CopyFile /var/lib/iwd/APTO_1110_5G.psk 600
+CopyFile /var/lib/iwd/CAAD\ VIP\ 5G.psk 600
+CopyFile /var/lib/iwd/CAAD\ VIP.psk 600
 CopyFile /var/lib/iwd/CELU.psk 600
 CopyFile /var/lib/iwd/COMODORO_BURGUER.psk 600
 CopyFile /var/lib/iwd/Galaxy\ S25\ 53C6.psk 600
 CopyFile /var/lib/iwd/HFDD_5G.psk 600
 CopyFile /var/lib/iwd/Nobreza\ DDOS.psk 600
-CopyFile /var/lib/iwd/UaiFai.psk 600
 CopyFile /var/lib/iwd/Uai\ Fai.psk 600
-CopyFile /var/lib/iwd/eduroam.8021x
-CopyFile /var/lib/iwd/CAAD\ VIP.psk 600
-CopyFile /var/lib/iwd/APTO_1110_5G.psk 600
-CopyFile /var/lib/iwd/CAAD\ VIP\ 5G.psk 600
+CopyFile /var/lib/iwd/UaiFai.psk 600
 CreateFile /var/lib/iwd/UFPR-SEM-FIO.open 600 >/dev/null
 CreateDir /etc/iwd
 CreateDir /var/lib/iwd/hotspot 700
@@ -43,10 +44,9 @@ AddPackage bluez   # Daemons for the bluetooth protocol stack
 AddPackage bluetui # TUI for managing bluetooth devices
 
 AddPackage openssh # SSH protocol implementation for remote login, command execution and file transfer
-CopyFile /home/davi/.ssh/colosso_deploy 600 davi davi
+# Private keys are not tracked (public repository), only the public keys
 CopyFile /home/davi/.ssh/colosso_deploy.pub '' davi davi
 CopyFile /home/davi/.ssh/config 600 davi davi
-CopyFile /home/davi/.ssh/id_ed25519 600 davi davi
 CopyFile /home/davi/.ssh/id_ed25519.pub '' davi davi
 CopyFile /home/davi/.ssh/known_hosts 600 davi davi
 SetFileProperty /home/davi/.ssh group davi

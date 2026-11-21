@@ -126,7 +126,7 @@ AddPackage socat # Multipurpose relay
 
 # For syncing files with cloud storage
 AddPackage rclone # rsync for cloud storage
-CopyFile /home/davi/.config/rclone/rclone.conf 600 davi davi
+# rclone.conf has the cloud login tokens, so it is not tracked (public repository)
 SetFileProperty /home/davi/.config/rclone group davi
 SetFileProperty /home/davi/.config/rclone owner davi
 

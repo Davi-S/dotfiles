@@ -35,6 +35,17 @@ ignore_paths=(
     # '/var/spool'
 )
 
+# Secrets
+# =======
+# This repository is public. Files with passwords, private keys or login tokens
+# are never tracked (Wi-Fi passwords are the exception, on purpose). Back them
+# up somewhere private (e.g. a password manager).
+IgnorePath "/home/davi/.config/jftui/settings"
+IgnorePath "/home/davi/.config/rclone/rclone.conf"
+IgnorePath "/home/davi/.ssh/colosso_deploy"
+IgnorePath "/home/davi/.ssh/id_ed25519"
+IgnorePath "/var/lib/iwd/*.8021x"
+
 # Home
 # ====
 

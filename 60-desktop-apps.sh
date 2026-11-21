@@ -152,7 +152,7 @@ SetFileProperty /etc/jellyfin/logging.json owner jellyfin
 
 # Terminal client for Jellyfin. It plays with mpv, so its config links to mpv's
 AddPackage --foreign jftui # TUI client for Jellyfin based on mpv
-CopyFile /home/davi/.config/jftui/settings '' davi davi
+# settings has the Jellyfin login token, so it is not tracked (public repository)
 CreateLink /home/davi/.config/jftui/fonts ../mpv/fonts davi davi
 CreateLink /home/davi/.config/jftui/input.conf ../mpv/input.conf davi davi
 CreateLink /home/davi/.config/jftui/mpv.conf ../mpv/mpv.conf davi davi
