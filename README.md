@@ -58,6 +58,18 @@ break.
    Warning: This will overwrite tracked files and install/remove packages as
    configured!
 
+### Secrets
+
+This repository is public, so files with passwords, login tokens or private
+keys are not tracked (see the "Secrets" section in `00-ignore.sh`). Git hooks in
+`.githooks/` run [`gitleaks`](https://github.com/gitleaks/gitleaks) to refuse
+commits and pushes that contain secrets. Allowed exceptions are in
+`.gitleaks.toml`. After cloning, enable the hooks with:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ### Philosophy & Best Practices
 
 - Minimal, tracked, reproducible:

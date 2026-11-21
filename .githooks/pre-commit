@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# pre-commit
+# ==========
+# Refuses the commit if the staged changes contain a secret (password, login
+# token, private key...). This repository is public on GitHub.
+#
+# Notes:
+#     - Allowed exceptions are in .gitleaks.toml.
+#     - If you are sure it is a false positive, skip it once with
+#       `git commit --no-verify`, or add an exception to .gitleaks.toml.
+#     - Enabled with `git config core.hooksPath .githooks`.
+
+set -euo pipefail
+
+if ! command -v gitleaks &> /dev/null; then
+    echo "pre-commit: gitleaks is not installed (pacman -S gitleaks). Commit refused." >&2
+    exit 1
+fi
+
+exec gitleaks git --pre-commit --staged --redact --no-banner --verbose

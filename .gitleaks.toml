@@ -1,0 +1,15 @@
+# gitleaks configuration
+# ======================
+# This repository is public on GitHub, so the git hooks in .githooks/ run
+# gitleaks to refuse commits and pushes that contain secrets (passwords, login
+# tokens, private keys...).
+#
+# Scan the whole history by hand with:
+#     gitleaks git --redact -v .
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Wi-Fi passwords are tracked on purpose"
+paths = ['''^files/var/lib/iwd/[^/]+\.psk$''']

@@ -9,6 +9,8 @@ AddPackage python-pip  # The PyPA recommended tool for installing Python package
 AddPackage python-pipx # Install and Run Python Applications in Isolated Environments
 
 AddPackage git # the fast distributed version control system
+# Blocks commits and pushes with secrets in this repository (see .githooks/)
+AddPackage gitleaks # Audit Git repos for secrets and keys
 AddPackage github-cli # The GitHub CLI
 CopyFile /home/davi/.gitconfig '' davi davi
 
