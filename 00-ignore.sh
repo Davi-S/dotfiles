@@ -145,7 +145,6 @@ IgnorePath "/home/davi/.pulse-cookie"
 
 # Browsers
 IgnorePath "/home/davi/.config/chromium/*"
-IgnorePath "/home/davi/.mozilla/*"
 IgnorePath "/home/davi/.zen/*"
 
 # bluetui
@@ -191,16 +190,6 @@ IgnorePath "/home/davi/.config/kdeconnect/*"
 # LibreOffice
 IgnorePath "/home/davi/.config/libreoffice/*"
 
-# nchat. Only app.conf, ui.conf and usercolor.conf are tracked
-IgnorePath "/home/davi/.config/nchat/color.conf"
-IgnorePath "/home/davi/.config/nchat/debug.info"
-IgnorePath "/home/davi/.config/nchat/emojis/*"
-IgnorePath "/home/davi/.config/nchat/history/*"
-IgnorePath "/home/davi/.config/nchat/key.conf"
-IgnorePath "/home/davi/.config/nchat/log.txt*"
-IgnorePath "/home/davi/.config/nchat/profiles/*"
-IgnorePath "/home/davi/.config/nchat/version"
-
 # Neovim
 IgnorePath "/home/davi/.config/nvim/nvim.log"
 IgnorePath "/home/davi/.config/nvim/spell/*.add.spl" # Compiled from the .add files
@@ -223,9 +212,6 @@ IgnorePath "/home/davi/.local/share/qalculate/*"
 
 # SDDM
 IgnorePath "/home/davi/.local/share/sddm/*"
-
-# Subtitle Edit (empty folder left by a subtitle tool)
-IgnorePath "/home/davi/.config/Subtitle\ Edit"
 
 # torlink
 IgnorePath "/home/davi/.local/share/torlink/*"
