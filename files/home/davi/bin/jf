@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+
+# Jellyfin + jftui
+# ================
+# Watch films and series from ~/Movies in the terminal. Files new downloads
+# into the library, starts the Jellyfin server, waits until it is ready, opens
+# jftui and stops the server when jftui closes, so nothing keeps running
+# afterwards.
+#
+# Usage:
+#     $0
+#
+# Notes:
+#     - Requires `jellyfin-server`, `jellyfin-web`, `jellyfin-ffmpeg`, `jftui`,
+#       `mnamer` and `curl`.
+#     - New downloads: everything torlink left in ~/Movies/Downloads (its
+#       downloadDir in ~/.config/torlink/config.json) goes through mnamer, which
+#       asks to confirm each match and moves the videos and subtitles into
+#       Films/ and TV Shows/. Empty folders are removed; the rest (.nfo,
+#       samples, playlist.m3u) is listed for you to delete.
+#     - New downloads are skipped while torlink is running, because they may
+#       be incomplete or still seeding from where they are.
+#     - If Jellyfin is already running (e.g. for the phone), only opens jftui
+#       and leaves the server running.
+#     - The paths below are the Arch package defaults, which only the system
+#       service reads (/etc/jellyfin/jellyfin.env), so they are passed here.
+#     - While the Jellyfin it started runs, the computer does not suspend
+#       (systemd-inhibit). The screen still dims, locks and turns off, and
+#       closing the lid still suspends it.
+#     - Jellyfin logs: ~/.local/share/jellyfin/log
+# ==========================
+### END USAGE
+
+SCRIPT_DIR="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+source "$SCRIPT_DIR/utils.sh"
+check_help_flag "$@"
+
+# ==============================================================================
+# CONFIGURATION
+# ==============================================================================
+
+WEB_DIR="/usr/share/jellyfin/web"
+FFMPEG="/usr/lib/jellyfin-ffmpeg/ffmpeg"
+HEALTH_URL="http://localhost:8096/health"
+
+MOVIES_DIR="$HOME/Movies"
+FILMS_DIR="$MOVIES_DIR/Films"
+SHOWS_DIR="$MOVIES_DIR/TV Shows"
+
+# torlink's downloadDir, outside the Jellyfin libraries (Films, TV Shows)
+DOWNLOADS_DIR="$MOVIES_DIR/Downloads"
+
+# Library layout, as in ~/Movies/README.md. mnamer has no field for the year a
+# series started ({year} is empty for episodes), so series folders have none.
+MOVIE_DIRECTORY="$FILMS_DIR/{name} ({year})"
+EPISODE_DIRECTORY="$SHOWS_DIR/{series}/Season {season:02}"
+
+# ==============================================================================
+# MAIN
+# ==============================================================================
+
+# Jellyfin starts in phases: first a temporary setup server, which answers
+# /health with 200 "Degraded" (and even fakes the API), then a short gap with
+# nothing listening, then the real server, which answers 503 while loading and
+# 200 "Healthy" once it is ready. Only "Healthy" means jftui can connect.
+is_ready() {
+    [[ "$(curl -s "$HEALTH_URL")" == "Healthy" ]]
+}
+
+# Jellyfin ignores SIGTERM while it is still starting, so keep sending it until
+# Jellyfin exits, then wait for it to finish shutting down its database
+stop_jellyfin() {
+    while kill "$pid" 2>/dev/null; do
+        sleep 1
+    done
+    wait "$pid"
+}
+
+# Prints each download (file or folder) torlink left in DOWNLOADS_DIR
+list_downloads() {
+    local entry
+    for entry in "$DOWNLOADS_DIR"/*; do
+        [[ -e "$entry" ]] && echo "$entry"
+    done
+}
+
+# Succeeds if a file or folder has videos or subtitles (the types mnamer takes)
+has_media() {
+    [[ -n "$(find "$1" -type f -regextype posix-extended \
+        -iregex '.*\.(avi|m4v|mp4|mkv|ts|wmv|srt|idx|sub)$' -print -quit)" ]]
+}
+
+# mnamer 2.7.2 loses the extension of subtitles named like "X.en.srt": to read
+# the language it cuts "en" from the name and is left with "X.", so the file
+# becomes "Title." This runs mnamer with that step off; guessit, which mnamer
+# uses anyway, reads the language itself and the file becomes "Title.en.srt".
+mnamer_fixed() {
+    python3 -I -c '
+import mnamer.target
+mnamer.target.is_subtitle = lambda _: False
+from mnamer.__main__ import main
+main()' "$@"
+}
+
+# Files new downloads into the library with mnamer
+file_new_downloads() {
+    local entry
+    local new=()
+
+    while IFS= read -r entry; do
+        has_media "$entry" && new+=("$entry")
+    done < <(list_downloads)
+
+    if ((${#new[@]})); then
+        # torlink is a node script: its process is "node /usr/bin/torlnk ..."
+        if pgrep -f "^node /usr/bin/torlnk" >/dev/null; then
+            echo "torlink is running: new downloads stay in $DOWNLOADS_DIR for now."
+            return 0
+        fi
+
+        mnamer_fixed --recurse --no-overwrite \
+            --movie-directory "$MOVIE_DIRECTORY" \
+            --episode-directory "$EPISODE_DIRECTORY" \
+            "${new[@]}"
+
+        # Remove the folders mnamer emptied
+        for entry in "${new[@]}"; do
+            [[ -d "$entry" ]] && find "$entry" -depth -type d -empty -delete
+        done
+    fi
+
+    while IFS= read -r entry; do
+        echo "Left in $DOWNLOADS_DIR: ${entry##*/}"
+    done < <(list_downloads)
+}
+
+file_new_downloads
+
+# Already running: just open jftui
+if is_ready; then
+    exec jftui
+fi
+
+jellyfin --webdir "$WEB_DIR" --ffmpeg "$FFMPEG" >/dev/null 2>&1 &
+pid=$!
+
+# Keep the computer from suspending while Jellyfin runs. The lock is held by
+# tail, which exits when Jellyfin does, so stop_jellyfin still signals Jellyfin
+# itself and the lock goes away however Jellyfin ends
+systemd-inhibit --what=sleep --who=Jellyfin --why="Serving media" \
+    tail --pid="$pid" -f /dev/null &
+
+# Stop Jellyfin however this script ends (jftui closed, Ctrl-C, window closed)
+trap stop_jellyfin EXIT
+
+until is_ready; do
+    if ! kill -0 "$pid" 2>/dev/null; then
+        echo "Jellyfin failed to start. See ~/.local/share/jellyfin/log" >&2
+        exit 1
+    fi
+    sleep 0.5
+done
+
+jftui

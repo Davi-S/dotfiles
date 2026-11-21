@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+# calcurse-float
+# ==============
+# Starts calcurse with its own colors in the current terminal window, for the
+# floating calcurse window (see ~/.config/hypr/hyprland-float-tuis.lua).
+#
+# calcurse hard-codes most of its colors, and in ~/.config/kitty/float-tui.conf
+# green is remapped to sapphire, the same color as calcurse's theme. To make the
+# days with events stand out, this changes the palette of this window only
+# (OSC 4), so the other floating TUIs keep sharing the same kitty instance and
+# config:
+#   green  (color2)  days with all-day events -> peach
+#   yellow (color3)  today -> green
+#   blue   (color4)  calcurse theme (appearance.theme=blue on default) -> sapphire
+#
+# Usage:
+#     calcurse-float [calcurse options]
+# ==============
+### END USAGE
+
+set -euo pipefail
+
+printf '\e]4;2;#fab387\e\\\e]4;3;#a6e3a1\e\\\e]4;4;#74c7ec\e\\'
+exec calcurse "$@"

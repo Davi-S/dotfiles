@@ -60,6 +60,9 @@ return {
             -- Only system pop-ups (notify-send) for new messages; no in-Neovim notifications
             -- (`notify`, off by default).
             desktop_notifications = true,
+            -- Wait this long (ms) before notifying: a message the phone reads meanwhile (the
+            -- chat open there) does not notify. 0: notify at once.
+            notify_wait_ms = 3000,
             presence = "auto", -- appear online while a WhatsApp buffer is in front
             update_warning_days = 14, -- warn when the WhatsApp library is older than this (no request is made)
             compose = {
@@ -185,13 +188,13 @@ return {
                     around_message = "am", -- text object: whole message
                 },
                 compose = { -- whatsapp://compose/<id>. Normal mode only: Insert mode is for text.
-                    send = "<CR>", -- send (:w also sends)
+                    -- No send key: only :w sends (<CR> keeps its usual Normal-mode move).
                     cancel_reply = "<C-c>", -- end the mode (edit, poll, files), else drop the reply; the text stays
                     attach = "<leader>ma", -- attach files (mini.files): "+ path" lines on top of the message; :w sends
                     paste = "p", -- p that also attaches a copied image or copied files; text is put as usual
                     record = "<leader>mv", -- record a voice note; again: pause / resume (:w reviews, <C-c> discards)
                     react = "<leader>mr", -- react to the message being replied to: a line in the input; :w sends
-                    sticker = "<leader>ms", -- sticker tray in the input (w/b move, <CR> sends, <C-c> or this key back)
+                    sticker = "<leader>ms", -- sticker tray in the input (w/b move, :w sends, <C-c> or this key back)
                     play = "gx", -- play the file (+ line) under the cursor, or the recording so far while paused
                     find_chat = "<leader>ff", -- find a chat (picker), as in chats and lists
                     search = "<leader>fg", -- search messages in all chats (picker)

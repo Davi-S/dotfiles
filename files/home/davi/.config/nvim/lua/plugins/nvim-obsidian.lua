@@ -13,12 +13,14 @@ return {
         "ObsidianSearch",
         "ObsidianFollow",
         "ObsidianBacklinks",
+        "ObsidianCalendarSync",
     },
     keys = {
         { "<leader>dt", desc = "[d]aily note: [t]oday" },
         { "<leader>dn", desc = "[d]aily note: [n]ext" },
         { "<leader>dp", desc = "[d]aily note: [p]revious" },
         { "<leader>dc", desc = "[d]aily note: [c]alendar" },
+        { "<leader>ds", desc = "[d]aily note: [s]ync calcurse" },
     },
     dependencies = {
         "nvim-lua/plenary.nvim",
@@ -123,6 +125,38 @@ return {
         })
 
         ----------------------------------------------------------------------------
+        -- Daily notes -> calcurse: generate the .ics from the daily notes and
+        -- load it into calcurse. A separate command, not run on save.
+        ----------------------------------------------------------------------------
+        vim.api.nvim_create_user_command("ObsidianCalendarSync", function()
+            local converter = vault_root .. "/11 Diário/diario_para_ics.py"
+            local loader = vim.fn.expand("~/bin/calcurse-import-ics")
+
+            vim.system({ "python3", converter }, { text = true }, function(gen)
+                if gen.code ~= 0 then
+                    vim.schedule(function()
+                        vim.notify("diario_para_ics: " .. vim.trim(gen.stderr), vim.log.levels.ERROR)
+                    end)
+                    return
+                end
+
+                vim.system({ loader }, { text = true }, function(load)
+                    vim.schedule(function()
+                        -- The converter warns on stderr (e.g. invalid dates) but still succeeds
+                        if gen.stderr ~= "" then
+                            vim.notify(vim.trim(gen.stderr), vim.log.levels.WARN)
+                        end
+                        if load.code ~= 0 then
+                            vim.notify("calcurse-import-ics: " .. vim.trim(load.stderr), vim.log.levels.ERROR)
+                        else
+                            vim.notify(vim.trim(gen.stdout))
+                        end
+                    end)
+                end)
+            end)
+        end, { desc = "Generate the calendar from the daily notes and load it into calcurse" })
+
+        ----------------------------------------------------------------------------
         -- Set keymaps
         ----------------------------------------------------------------------------
         vim.keymap.set("n", "<leader>dt", "<cmd>ObsidianToday<CR>", { desc = "[d]aily note: [t]oday" })
@@ -134,5 +168,6 @@ return {
             "<cmd>ObsidianJournalCalendarFloat<CR>",
             { desc = "[d]aily note: [c]alendar" }
         )
+        vim.keymap.set("n", "<leader>ds", "<cmd>ObsidianCalendarSync<CR>", { desc = "[d]aily note: [s]ync calcurse" })
     end,
 }

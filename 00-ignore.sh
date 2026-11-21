@@ -55,6 +55,21 @@ IgnorePath "/home/davi/.local/share/zoxide"
 IgnorePath "/home/davi/.local/share/zoxide/*"
 IgnorePath "/home/davi/.local/share/GalaxyBudsClient"
 IgnorePath "/home/davi/.local/share/GalaxyBudsClient/*"
+IgnorePath "/home/davi/.config/nvim/nvim.log"
+IgnorePath "/home/davi/.local/share/applications/intent.cache"
+# Created by Jellyfin at runtime (.NET data protection keys, task state, defaults)
+IgnorePath "/home/davi/.aspnet"
+IgnorePath "/home/davi/.aspnet/*"
+IgnorePath "/home/davi/.config/jellyfin/.jellyfin-config"
+IgnorePath "/home/davi/.config/jellyfin/logging.default.json"
+IgnorePath "/home/davi/.config/jellyfin/ScheduledTasks"
+IgnorePath "/home/davi/.config/jellyfin/ScheduledTasks/*"
+# Generated from the Obsidian diary and imported with calcurse-import-ics
+IgnorePath "/home/davi/.local/share/calendar"
+IgnorePath "/home/davi/.local/share/calendar/*"
+# Empty folder left by a subtitle tool
+IgnorePath "/home/davi/.config/Subtitle\ Edit"
+IgnorePath "/home/davi/.config/Subtitle\ Edit/*"
 
 # Temporary notes, not a config
 IgnorePath "/home/davi/.config/hypr/session-changes.md"

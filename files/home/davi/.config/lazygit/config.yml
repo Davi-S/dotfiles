@@ -12,3 +12,13 @@ gui:
     activeBorderColor: ["#74c7ec", bold]
     inactiveBorderColor: ["#7f849c"]
     selectedLineBgColor: ["#45475a"]
+
+# Editing files: inside Neovim (lazygit.nvim's float, where $NVIM is set) open
+# the file in that Neovim, in the window lazygit was opened from. The preset
+# would use a new tab; edit/editAtLine override it, calling helpers defined in
+# ~/.config/nvim/lua/plugins/git.lua. Outside Neovim, plain nvim. Everything
+# else (editAtLineAndWait, openDirInEditor, suspending) comes from the preset.
+os:
+  editPreset: nvim-remote
+  edit: '[ -z "$NVIM" ] && nvim -- {{filename}} || { nvim --server "$NVIM" --remote-expr "v:lua.lazygit_leave()" >/dev/null; nvim --server "$NVIM" --remote {{filename}}; }'
+  editAtLine: '[ -z "$NVIM" ] && nvim +{{line}} -- {{filename}} || { nvim --server "$NVIM" --remote-expr "v:lua.lazygit_leave()" >/dev/null; nvim --server "$NVIM" --remote {{filename}}; nvim --server "$NVIM" --remote-expr "v:lua.lazygit_goto({{line}})" >/dev/null; }'

@@ -33,7 +33,8 @@ local tuis = {
     { workspace = "bluetooth", class = "bluetui_float", command = "bluetui", autostart = true },
     { workspace = "wifi",      class = "impala_float",  command = "impala",  autostart = true },
     { workspace = "audio",     class = "pulsemixer_float", command = "pulsemixer", autostart = true },
-    { workspace = "calendar",  class = "calcurse_float", command = "calcurse", autostart = true },
+    -- calcurse-float: calcurse with its own window colors (see the script)
+    { workspace = "calendar",  class = "calcurse_float", command = "~/bin/calcurse-float", autostart = true },
 }
 
 -- Launch commands of the apps with "autostart"

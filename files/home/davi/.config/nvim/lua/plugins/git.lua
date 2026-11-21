@@ -92,6 +92,33 @@ return {
                 })
             end
 
+            -- Pressing `e` in lazygit opens the file in *this* Neovim, in the window
+            -- lazygit was opened from (not in a nested Neovim, nor in a new tab).
+            -- lazygit's os.edit / os.editAtLine (~/.config/lazygit/config.yml) call
+            --     nvim --server "$NVIM" --remote-expr "v:lua.lazygit_leave()"
+            --     nvim --server "$NVIM" --remote {{filename}}
+            --     nvim --server "$NVIM" --remote-expr "v:lua.lazygit_goto({{line}})"
+            -- Closing the float first puts focus back on the original window, so
+            -- --remote edits the file there. The "q" makes lazygit quit, and the
+            -- plugin's own on_exit then wipes the hidden terminal buffer.
+            function _G.lazygit_leave()
+                for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                    local buf = vim.api.nvim_win_get_buf(win)
+                    if vim.bo[buf].filetype == "lazygit" then
+                        vim.api.nvim_win_close(win, true)
+                        vim.fn.chansend(vim.bo[buf].channel, "q")
+                    end
+                end
+                return ""
+            end
+
+            function _G.lazygit_goto(line)
+                line = math.min(math.max(tonumber(line) or 1, 1), vim.api.nvim_buf_line_count(0))
+                vim.api.nvim_win_set_cursor(0, { line, 0 })
+                vim.cmd("normal! zz")
+                return ""
+            end
+
             local group = vim.api.nvim_create_augroup("lazygit-center-float", { clear = true })
 
             vim.api.nvim_create_autocmd("FileType", {

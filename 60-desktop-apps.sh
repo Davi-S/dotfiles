@@ -136,6 +136,39 @@ SetFileProperty /home/davi/.config/yt-dlp group davi
 SetFileProperty /home/davi/.config/yt-dlp mode 700
 SetFileProperty /home/davi/.config/yt-dlp owner davi
 
+# Media server for the films and series. 
+AddPackage jellyfin-server # Jellyfin server backend
+AddPackage jellyfin-web    # Web client for Jellyfin
+CopyFile /home/davi/.config/jellyfin/database.xml '' davi davi
+CopyFile /home/davi/.config/jellyfin/encoding.xml '' davi davi
+CopyFile /home/davi/.config/jellyfin/network.xml '' davi davi
+CopyFile /home/davi/.config/jellyfin/system.xml '' davi davi
+SetFileProperty /home/davi/.config/jellyfin group davi
+SetFileProperty /home/davi/.config/jellyfin owner davi
+# Files of the system service (the `jf` script runs Jellyfin as my user instead)
+CreateDir /var/lib/jellyfin 750 jellyfin jellyfin
+SetFileProperty /etc/jellyfin group jellyfin
+SetFileProperty /etc/jellyfin owner jellyfin
+SetFileProperty /etc/jellyfin/jellyfin.env group jellyfin
+SetFileProperty /etc/jellyfin/jellyfin.env owner jellyfin
+SetFileProperty /etc/jellyfin/logging.json group jellyfin
+SetFileProperty /etc/jellyfin/logging.json owner jellyfin
+
+# Terminal client for Jellyfin. It plays with mpv, so its config links to mpv's
+AddPackage --foreign jftui # TUI client for Jellyfin based on mpv
+CopyFile /home/davi/.config/jftui/settings '' davi davi
+CreateLink /home/davi/.config/jftui/fonts ../mpv/fonts davi davi
+CreateLink /home/davi/.config/jftui/input.conf ../mpv/input.conf davi davi
+CreateLink /home/davi/.config/jftui/mpv.conf ../mpv/mpv.conf davi davi
+CreateLink /home/davi/.config/jftui/script-opts ../mpv/script-opts davi davi
+CreateLink /home/davi/.config/jftui/scripts ../mpv/scripts davi davi
+SetFileProperty /home/davi/.config/jftui group davi
+SetFileProperty /home/davi/.config/jftui mode 700
+SetFileProperty /home/davi/.config/jftui owner davi
+
+# Renames downloaded films and series and moves them into the Jellyfin library
+AddPackage --foreign mnamer # A media organization tool
+
 # For editing images
 AddPackage gimp # GNU Image Manipulation Program
 

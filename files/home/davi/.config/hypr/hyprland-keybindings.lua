@@ -45,7 +45,7 @@ local menu = float_menu("launcher_float", "~/bin/app-launcher")
 -- Ctrl+O opens the highlighted entry in mvi (images only; text entries do
 -- nothing) and returns to the list when mvi closes. mvi needs its full path,
 -- since ~/bin is not in Hyprland's PATH.
-local cliphist = float_menu("clipboard_float", "sh -c 'sel=$(cliphist list | fzf --no-sort"
+local cliphist = float_menu("clipboard_float", "sh -c 'sel=$(cliphist list | fzf --no-sort --delimiter \"\\t\" --nth 2.."
     .. " --bind \"ctrl-o:execute-silent(cliphist decode {} | ~/bin/mvi - >/dev/null 2>&1)\")"
     .. " && printf \"%s\" \"$sel\" | cliphist decode | setsid -f wl-copy >/dev/null 2>&1'")
 

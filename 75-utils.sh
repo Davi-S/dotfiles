@@ -55,6 +55,10 @@ CopyFile /home/davi/.config/calcurse/conf '' davi davi
 SetFileProperty /home/davi/.config/calcurse group davi
 SetFileProperty /home/davi/.config/calcurse mode 700
 SetFileProperty /home/davi/.config/calcurse owner davi
+# Opens calcurse with its own colors in the floating window
+CopyFile /home/davi/bin/calcurse-float 755 davi davi
+# Replaces the calcurse data with an .ics file (the diary exported from Obsidian)
+CopyFile /home/davi/bin/calcurse-import-ics 755 davi davi
 
 # Speech to text, and typing/clicking from scripts
 AddPackage whisper-cpp # Port of OpenAI's Whisper model in C/C++
@@ -128,4 +132,15 @@ AddPackage argon2 # A password-hashing function (reference C implementation)
 # For testing and accessing the hostinger servers for the Colosso project
 AddPackage rsync # A fast and versatile file copying tool for remote and local files
 AddPackage socat # Multipurpose relay
+
+# For syncing files with cloud storage
+AddPackage rclone # rsync for cloud storage
+CopyFile /home/davi/.config/rclone/rclone.conf 600 davi davi
+SetFileProperty /home/davi/.config/rclone group davi
+SetFileProperty /home/davi/.config/rclone owner davi
+
+# For converting documents between formats. tectonic is the LaTeX engine pandoc
+# can use to make PDFs
+AddPackage pandoc-cli # Conversion between documentation formats
+AddPackage tectonic   # Modernized, complete, self-contained TeX/LaTeX engine, powered by XeTeX and TeXLive
 

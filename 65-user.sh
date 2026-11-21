@@ -78,6 +78,9 @@ SetFileProperty /home/davi mode 700
 SetFileProperty /home/davi owner davi
 SetFileProperty /home/davi/.local/share group davi
 SetFileProperty /home/davi/.local/share owner davi
+SetFileProperty /home/davi/.local/share/applications group davi
+SetFileProperty /home/davi/.local/share/applications mode 700
+SetFileProperty /home/davi/.local/share/applications owner davi
 SetFileProperty /home/davi/.local group davi
 SetFileProperty /home/davi/.local owner davi
 
@@ -86,3 +89,8 @@ CopyFile /etc/UPower/UPower.conf.d/50-battery-action.conf
 
 # To make the mvi the default app for opening images
 CopyFile /home/davi/.local/share/applications/mvi.desktop '' davi davi
+
+# The `jf` script files new torlink downloads with mnamer,
+# starts the Jellyfin server, opens jftui and stops the server
+# when jftui closes
+CopyFile /home/davi/bin/jf 755 davi davi

@@ -27,7 +27,6 @@ local reminders_data = {
     { "Profissional", "M1", "T - Pagar cartao de credito da Nubank" },
     { "Profissional", "M1", "T - Adicionar informacoes sobre a carteira de investimentos na nota mensal" },
     { "Profissional", "M1", "T - Pagar mensalidade da CELU e mandar comprovante para a universidade" },
-    { "Social", "S1", "T - Ver se está tudo certo com os diretores departamentais" },
 }
 
 local function escape_lua_pattern(text)
@@ -288,7 +287,8 @@ local function render_journal_title(format, ts, locale, journal)
 end
 
 -- Scan vault markdown files and collect birthday reminders for `target_time`.
--- Reads frontmatter keys: `nascimento`, optional `obito`/`óbito`, and aliases list.
+-- Reads frontmatter keys: `nascimento`, optional `obito`/`óbito`, optional
+-- `aniversário: false`, and the `aliases` list.
 local function get_birthdays(target_time, vault_path)
     local birthdays = {}
     local target_date = os.date("*t", target_time)
@@ -299,6 +299,7 @@ local function get_birthdays(target_time, vault_path)
         local meta = { is_person = false, birthday = nil, obito = false, aliases = {} }
 
         local in_frontmatter = false
+        local current_key = nil
         for _, line in ipairs(content) do
             if line:match("^---$") then
                 if not in_frontmatter then
@@ -317,25 +318,33 @@ local function get_birthdays(target_time, vault_path)
                 if line:match("^obito:") or line:match("^óbito:") then
                     meta.obito = true
                 end
-                local alias = line:match("^%s*-%s*(.+)")
-                if alias and (not line:match("tags:")) and (not line:match("aliases:")) then
-                    table.insert(meta.aliases, alias)
+                -- `aniversário: false` turns off the daily-note reminder for this person.
+                if line:match("^aniversário:%s*false%s*$") then
+                    meta.no_reminder = true
+                end
+                -- Only list items under `aliases:` are aliases (not `tags:` items).
+                local key = line:match("^([^%s:][^:]*):")
+                if key then
+                    current_key = key
+                else
+                    local alias = line:match("^%s*-%s*(.+)")
+                    if alias and current_key == "aliases" then
+                        table.insert(meta.aliases, alias)
+                    end
                 end
             end
         end
 
-        if meta.is_person and not meta.obito and meta.birthday then
+        if meta.is_person and not meta.obito and not meta.no_reminder and meta.birthday then
             local birthday = tostring(meta.birthday)
             local by, bm, bd = birthday:match("(%d%d%d%d)%-(%d%d)%-(%d%d)")
             if tonumber(bm) == target_date.month and tonumber(bd) == target_date.day then
                 local age = target_date.year - tonumber(by)
                 local age_display = (tonumber(by) == 1) and "?? anos" or string.format("%d anos", age)
+                -- Plain name, no link: names in objectives are plain text (Chave).
                 local filename = vim.fn.fnamemodify(file_path, ":t:r")
                 local display_name = meta.aliases[1] or filename
-                table.insert(
-                    birthdays,
-                    string.format("E - Hoje e aniversario de %s de [[%s|%s]]", age_display, filename, display_name)
-                )
+                table.insert(birthdays, string.format("E - Hoje e aniversario de %s de %s", age_display, display_name))
             end
         end
     end

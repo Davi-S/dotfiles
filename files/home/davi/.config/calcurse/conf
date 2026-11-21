@@ -5,13 +5,14 @@
 # kept).
 #
 # calcurse only uses the 8 basic terminal colors. It runs in the float-tui kitty
-# (see ~/.config/kitty/float-tui.conf), where green is remapped to sapphire, so
-# the theme below is sapphire: focused panel border, titles, day names and the
-# selected item. The other colors are fixed in calcurse: today is yellow, the
-# selected day red, days with appointments cyan (teal) and days with all-day
-# events green (sapphire).
+# (see ~/.config/kitty/float-tui.conf) through ~/bin/calcurse-float, which
+# changes the palette of its window only: blue is sapphire, green is peach and
+# yellow is green. So the theme below is sapphire: focused panel border, titles,
+# day names and the selected item. The other colors are fixed in calcurse: today
+# is yellow (green), the selected day red, days with appointments cyan (teal)
+# and days with all-day events green (peach, to stand out).
 
-appearance.theme=green on default
+appearance.theme=blue on default
 appearance.notifybar=no
 general.confirmquit=no
 general.firstdayofweek=sunday
@@ -21,3 +22,30 @@ format.inputdate=2
 # only a viewer: saving on quit could overwrite a newer file written by the
 # converter.
 general.autosave=no
+appearance.calendarview=monthly
+appearance.compactpanels=no
+appearance.defaultpanel=calendar
+appearance.layout=1
+appearance.headerline=yes
+appearance.eventseparator=yes
+appearance.dayseparator=yes
+appearance.emptyline=yes
+appearance.emptyday=--
+appearance.sidebarwidth=0
+appearance.todoview=hide-completed
+appearance.headingpos=right-justified
+daemon.enable=no
+daemon.log=no
+format.notifydate=%a %F
+format.notifytime=%T
+format.appointmenttime=%H:%M
+format.outputdate=%D
+format.dayheading=%B %e, %Y
+general.autogc=no
+general.confirmdelete=yes
+general.multipledays=yes
+general.periodicsave=0
+general.systemevents=yes
+notification.command=printf '\a'
+notification.notifyall=flagged-only
+notification.warning=300
