@@ -24,14 +24,6 @@ SetFileProperty /home/davi/.config/qalculate owner davi
 # For connecting the phone to the laptop
 AddPackage kdeconnect # Adds communication between KDE and your smartphone
 
-# Torrent client for magnetic links on the browser
-AddPackage --foreign superseedr # A BitTorrent Client in your Terminal
-CopyFile /home/davi/bin/superseedr-magnet-handler.sh 755 davi davi
-CopyFile /home/davi/.local/share/applications/superseedr.desktop '' davi davi
-SetFileProperty /home/davi/.local/share/applications group davi
-SetFileProperty /home/davi/.local/share/applications mode 700
-SetFileProperty /home/davi/.local/share/applications owner davi
-
 # Torrent client for searching and downloading without browser
 AddPackage --foreign torlink # A sleek, zero-setup torrent finder and downloader that lives right in your terminal
 CopyFile /home/davi/.config/torlink/config.json '' davi davi
@@ -146,10 +138,6 @@ SetFileProperty /home/davi/.config/yt-dlp owner davi
 
 # For editing images
 AddPackage gimp # GNU Image Manipulation Program
-
-# Bisq and Bisq2 for trading bitcoin. Requires that jre21
-AddPackage --foreign bisq2        # The Decentralized Trading Platform
-AddPackage --foreign bisq-desktop # Cross-platform desktop application that allows users to trade national currency (dollars, euros, etc) for bitcoin without relying on centralized exchanges
 
 # GTK theme. The theme name is also set in gsettings, which is not a file and
 # is not tracked here.

@@ -21,9 +21,6 @@ AddPackage docker # Pack, ship and run any application as a lightweight containe
 # Initially installed for a university assignment
 AddPackage valgrind # Tool to help find memory-management problems in programs
 
-# VScode from microsoft
-AddPackage --foreign visual-studio-code-bin # Visual Studio Code (vscode): Editor for building and debugging modern web and cloud applications (official binary version)
-
 # Git terminal user interface
 AddPackage lazygit # Simple terminal UI for git commands
 CopyFile /home/davi/.config/lazygit/config.yml '' davi davi
