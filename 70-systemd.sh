@@ -18,7 +18,6 @@ CreateLink /home/davi/.config/systemd/user/graphical-session.target.wants/cliphi
 CreateLink /home/davi/.config/systemd/user/graphical-session.target.wants/hypridle.service /usr/lib/systemd/user/hypridle.service davi davi               # Automatically lock the screen and suspend the computer
 CreateLink /home/davi/.config/systemd/user/graphical-session.target.wants/hyprpolkitagent.service /usr/lib/systemd/user/hyprpolkitagent.service davi davi # Graphical authentication for apps that requires root privileges
 CreateLink /home/davi/.config/systemd/user/graphical-session.target.wants/swaync.service /usr/lib/systemd/user/swaync.service davi davi                   # Notifications
-CreateLink /home/davi/.config/systemd/user/default.target.wants/hyprcaffeine.service /home/davi/.config/systemd/user/hyprcaffeine.service davi davi       # For restoring the previous state after reboot
 
 # Files and folders properties
 SetFileProperty /home/davi/.config/systemd group davi

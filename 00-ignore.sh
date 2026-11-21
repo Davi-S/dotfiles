@@ -1,9 +1,19 @@
 # Central ignore list for aconfmgr
-# =======================
+# ================================
 # This file declares filesystem paths that aconfmgr will ignore when collecting
 # system and user configuration. Transient files, caches, large user-data folders and
 # machine-specific artifacts are excluded so the configuration repo stays
 # focused on reproducible settings rather than runtime state.
+#
+# How the patterns match:
+#  - Ignoring a folder also ignores everything inside it, so "dir" is enough for
+#    files that no package owns (everything in the home folder).
+#  - For files that a package owns (e.g. under /etc and /usr), use "dir/*": the
+#    check for modified package files only matches the full path.
+#  - "*" also matches across "/".
+#
+# Do not ignore icons nor fonts in ".local/share/" if you have manually put them
+# there. It is ok to ignore them if they come from packages.
 
 # This is the redefinition of the initial ignore path list from the aconfmgr source code.
 # I have comented out "home". This includes it on the configuration
@@ -28,101 +38,160 @@ ignore_paths=(
 # Home
 # ====
 
-# Files created by Claude Code
-IgnorePath "/home/davi/.config/BraveSoftware"
-IgnorePath "/home/davi/.config/BraveSoftware/*"
-IgnorePath "/home/davi/.config/microsoft-edge"
-IgnorePath "/home/davi/.config/microsoft-edge/*"
-IgnorePath "/home/davi/.config/opera"
-IgnorePath "/home/davi/.config/opera/*"
-IgnorePath "/home/davi/.config/vivaldi"
-IgnorePath "/home/davi/.config/vivaldi/*"
-IgnorePath "/home/davi/.config/chromium-headless"
-IgnorePath "/home/davi/.local/share/applications/claude-code-url-handler.desktop"
+# AI tools
+# --------
+# "*/.claude" covers ~/.claude and the .claude folder of every project
 IgnorePath "*/.claude"
-IgnorePath "*/.claude/*"
-
-# Runtime and generated files
-IgnorePath "/home/davi/.local/share/vulkan"
-IgnorePath "/home/davi/.local/share/jellyfin"
-IgnorePath "/home/davi/.local/share/vulkan/*"
-IgnorePath "/home/davi/.pulse-cookie"
-IgnorePath "/home/davi/.local/share/calcurse"
-IgnorePath "/home/davi/.local/share/calcurse/*"
-IgnorePath "/home/davi/.config/calcurse/keys"
-IgnorePath "/home/davi/.config/calcurse/hooks"
-IgnorePath "/home/davi/.local/share/zoxide"
-IgnorePath "/home/davi/.local/share/zoxide/*"
-IgnorePath "/home/davi/.local/share/GalaxyBudsClient"
-IgnorePath "/home/davi/.local/share/GalaxyBudsClient/*"
-IgnorePath "/home/davi/.config/nvim/nvim.log"
-IgnorePath "/home/davi/.local/share/applications/intent.cache"
-# Created by Jellyfin at runtime (.NET data protection keys, task state, defaults)
-IgnorePath "/home/davi/.aspnet"
-IgnorePath "/home/davi/.aspnet/*"
-IgnorePath "/home/davi/.config/jellyfin/.jellyfin-config"
-IgnorePath "/home/davi/.config/jellyfin/logging.default.json"
-IgnorePath "/home/davi/.config/jellyfin/ScheduledTasks"
-IgnorePath "/home/davi/.config/jellyfin/ScheduledTasks/*"
-# Generated from the Obsidian diary and imported with calcurse-import-ics
-IgnorePath "/home/davi/.local/share/calendar"
-IgnorePath "/home/davi/.local/share/calendar/*"
-# Empty folder left by a subtitle tool
-IgnorePath "/home/davi/.config/Subtitle\ Edit"
-IgnorePath "/home/davi/.config/Subtitle\ Edit/*"
-
-# Temporary notes, not a config
-IgnorePath "/home/davi/.config/hypr/session-changes.md"
-
-# Do not ignore icons nor fonts in ".local/share/" if you have manully put them there. It is ok to ignore if it comes from packages
-IgnorePath ".config/Antigravity/*"
-IgnorePath "/home/davi/.config/chromium/*"
-IgnorePath "/home/davi/.local/share/whisper/*"
-IgnorePath "/home/davi/.config/libreoffice/*"
-IgnorePath "/home/davi/.config/Claude/Code\ Cache/*"
-IgnorePath "/home/davi/.config/google-chrome/*"
-IgnorePath "/home/davi/.config/Claude/local-agent-mode-sessions/*"
-IgnorePath "/home/davi/.config/Claude/claude-code/2.1.284/claude"
-IgnorePath "/etc/fuse.conf"
-IgnorePath "/etc/locale.gen.pacnew"
-IgnorePath "/etc/texmf/web2c/fmtutil.cnf.pacsave"
-IgnorePath "/etc/tpm2-tss/fapi-profiles/*"
 IgnorePath "/home/davi/.agents/skills"
-IgnorePath "/home/davi/.net/*"
+IgnorePath "/home/davi/.claude-hfi/*"
+IgnorePath "/home/davi/.claude.json"
+IgnorePath "/home/davi/.codex/*"
+IgnorePath "/home/davi/.config/anthropic"
+IgnorePath "/home/davi/.config/github-copilot/*"
+IgnorePath "/home/davi/.copilot/*"
+IgnorePath "/home/davi/.gemini/*"
+IgnorePath "/home/davi/.local/share/claude/*"
+# Created by Claude Code for its browser integration
+IgnorePath "/home/davi/.config/BraveSoftware"
+IgnorePath "/home/davi/.config/chromium-headless"
+IgnorePath "/home/davi/.config/microsoft-edge"
+IgnorePath "/home/davi/.config/opera"
+IgnorePath "/home/davi/.config/vivaldi"
+IgnorePath "/home/davi/.local/share/applications/claude-code-url-handler.desktop"
+
+# Personal files and media
+# ------------------------
+IgnorePath "/home/davi/Documents/*"
+IgnorePath "/home/davi/Downloads"
+IgnorePath "/home/davi/Games/*"
+IgnorePath "/home/davi/Movies"
+IgnorePath "/home/davi/Phone" # Mount point of the phone
+IgnorePath "/home/davi/Pictures/*"
+IgnorePath "/home/davi/.local/share/Trash/*"
+
+# Git repositories
+# ----------------
+# Folders that are also git repositories. Their .git folders are not config
+IgnorePath "/home/davi/.config/aconfmgr/*" # This repository
+IgnorePath "/home/davi/.config/hypr/.git"
 IgnorePath "/home/davi/.config/kitty/.git/*"
-IgnorePath "/home/davi/.eclipse/*"
+IgnorePath "/home/davi/.config/mpv/.git"
+IgnorePath "/home/davi/.config/mpv/vendor/*/.git" # Submodule links into mpv/.git
+IgnorePath "/home/davi/.config/nvim/.git/*"
+IgnorePath "/home/davi/bin/.git/*"
+
+# History, caches and state
+# -------------------------
 IgnorePath "/home/davi/.bash_history"
 IgnorePath "/home/davi/.bash_history-*.tmp"
 IgnorePath "/home/davi/.cache/*"
+IgnorePath "/home/davi/.local/state/*"
+IgnorePath "/home/davi/.python_history"
+IgnorePath "/home/davi/.wget-hsts"
+
+# Programming tools
+# -----------------
+# Toolchains, package caches and programs installed outside pacman
 IgnorePath "/home/davi/.cargo/*"
-IgnorePath "/home/davi/.claude-hfi/*"
-IgnorePath "/home/davi/.claude.json"
-IgnorePath "/home/davi/.claude/*"
-IgnorePath "/home/davi/.codex/*"
-IgnorePath "/home/davi/.config/Antigravity/*"
-IgnorePath "/home/davi/.config/Claude/Cache/*"
-IgnorePath "/home/davi/.config/Code/*"
-IgnorePath "/home/davi/.config/Code/logs/*"
-IgnorePath "/home/davi/.config/GIMP"
-IgnorePath "/home/davi/.config/GIMP/*"
+IgnorePath "/home/davi/.config/ghc/ghci_history"
+IgnorePath "/home/davi/.config/go"
+IgnorePath "/home/davi/.dotnet/*"
+IgnorePath "/home/davi/.ghcup/*"
+IgnorePath "/home/davi/.java/*" # Java font cache
+IgnorePath "/home/davi/.local/bin/*" # pip, pipx and Claude Code executables
+IgnorePath "/home/davi/.local/lib"
+IgnorePath "/home/davi/.local/share/CMakeTools/*"
+IgnorePath "/home/davi/.local/share/man" # Man pages of pip packages
+IgnorePath "/home/davi/.local/share/pipx/*"
+IgnorePath "/home/davi/.local/share/qmlls/*"
+IgnorePath "/home/davi/.local/share/uv"
+IgnorePath "/home/davi/.local/share/virtualenv/*"
+IgnorePath "/home/davi/.net/*"
+IgnorePath "/home/davi/.npm/*"
+IgnorePath "/home/davi/.rustup/*"
+IgnorePath "/home/davi/go"
+
+# Desktop
+# -------
+# Files written by the desktop, GTK, Qt and KDE libraries, and keys
 IgnorePath "/home/davi/.config/QtProject.conf"
 IgnorePath "/home/davi/.config/QtProject/*"
-IgnorePath "/home/davi/.config/aconfmgr/*"
-IgnorePath "/home/davi/.config/anthropic"
 IgnorePath "/home/davi/.config/dconf/*"
 IgnorePath "/home/davi/.config/fltk.org"
+IgnorePath "/home/davi/.config/gtk-3.0/bookmarks"
+IgnorePath "/home/davi/.config/menus/*"
+IgnorePath "/home/davi/.config/pulse/cookie"
+IgnorePath "/home/davi/.config/user-dirs.dirs"
+IgnorePath "/home/davi/.config/user-dirs.locale"
+IgnorePath "/home/davi/.gnupg/*"
+IgnorePath "/home/davi/.local/share/applications/intent.cache"
+IgnorePath "/home/davi/.local/share/applications/mimeinfo.cache"
+IgnorePath "/home/davi/.local/share/applications/userapp-Zen-RNQH92.desktop"
+IgnorePath "/home/davi/.local/share/gvfs-metadata"
+IgnorePath "/home/davi/.local/share/kpeople/*"
+IgnorePath "/home/davi/.local/share/kpeoplevcard/*"
+IgnorePath "/home/davi/.local/share/mime/*"
+IgnorePath "/home/davi/.local/share/recently-used.xbel"
+IgnorePath "/home/davi/.local/share/user-places.xbel"
+IgnorePath "/home/davi/.local/share/user-places.xbel.bak"
+IgnorePath "/home/davi/.local/share/user-places.xbel.tbcache"
+IgnorePath "/home/davi/.local/share/vulkan"
+IgnorePath "/home/davi/.pki/*"
+IgnorePath "/home/davi/.pulse-cookie"
+
+# Applications
+# ------------
+# Data, state and files that the applications rewrite on their own
+
+# Browsers
+IgnorePath "/home/davi/.config/chromium/*"
+IgnorePath "/home/davi/.mozilla/*"
+IgnorePath "/home/davi/.zen/*"
+
+# bluetui
+IgnorePath "/home/davi/.local/share/bluetui/*"
+
+# calcurse. Its data comes from the Obsidian diary, through calcurse-import-ics
+IgnorePath "/home/davi/.config/calcurse/hooks"
+IgnorePath "/home/davi/.config/calcurse/keys"
+IgnorePath "/home/davi/.local/share/calcurse"
+IgnorePath "/home/davi/.local/share/calendar"
+
+# Galaxy Buds
+IgnorePath "/home/davi/.local/share/GalaxyBudsClient"
+
+# GIMP
+IgnorePath "/home/davi/.config/GIMP"
+IgnorePath "/home/davi/.local/share/gegl-0.4/plug-ins"
+
+# git and GitHub CLI (hosts.yml has the login token)
 IgnorePath "/home/davi/.config/gh/config.yml"
 IgnorePath "/home/davi/.config/gh/hosts.yml"
-IgnorePath "/home/davi/.config/ghc/ghci_history"
 IgnorePath "/home/davi/.config/git/ignore"
-IgnorePath "/home/davi/.config/github-copilot/*"
-IgnorePath "/home/davi/.config/go"
-IgnorePath "/home/davi/.config/gtk-3.0/bookmarks"
+
+# htop
 IgnorePath "/home/davi/.config/htop/htop_history"
-IgnorePath "/home/davi/.config/hypr/.git"
+
+# Hyprland
+IgnorePath "/home/davi/.local/share/hyprland/*"
+
+# iwd
+IgnorePath "/home/davi/.local/share/iwctl"
+
+# Jellyfin (.NET data protection keys, task state, defaults it rewrites, library data)
+IgnorePath "/home/davi/.aspnet"
+IgnorePath "/home/davi/.config/jellyfin/.jellyfin-config"
+IgnorePath "/home/davi/.config/jellyfin/ScheduledTasks"
+IgnorePath "/home/davi/.config/jellyfin/logging.default.json"
+IgnorePath "/home/davi/.local/share/jellyfin"
+
+# KDE Connect (pairing keys)
 IgnorePath "/home/davi/.config/kdeconnect/*"
-IgnorePath "/home/davi/.config/matplotlib"
-IgnorePath "/home/davi/.config/menus/*"
+
+# LibreOffice
+IgnorePath "/home/davi/.config/libreoffice/*"
+
+# nchat. Only app.conf, ui.conf and usercolor.conf are tracked
 IgnorePath "/home/davi/.config/nchat/color.conf"
 IgnorePath "/home/davi/.config/nchat/debug.info"
 IgnorePath "/home/davi/.config/nchat/emojis/*"
@@ -130,141 +199,49 @@ IgnorePath "/home/davi/.config/nchat/history/*"
 IgnorePath "/home/davi/.config/nchat/key.conf"
 IgnorePath "/home/davi/.config/nchat/log.txt*"
 IgnorePath "/home/davi/.config/nchat/profiles/*"
-IgnorePath "/home/davi/.config/nchat/temp"
 IgnorePath "/home/davi/.config/nchat/version"
-IgnorePath "/home/davi/.config/ngrok/ngrok.yml"
-IgnorePath "/home/davi/.config/nvim/.claude/.cc-writes"
-IgnorePath "/home/davi/.config/nvim/.git/*"
-IgnorePath "/home/davi/.config/obsidian/*"
-IgnorePath "/home/davi/.config/pulse/cookie"
-IgnorePath "/home/davi/.config/pypoetry/*"
-IgnorePath "/home/davi/.config/qBittorrent/categories.json"
-IgnorePath "/home/davi/.config/qBittorrent/ipc-socket"
-IgnorePath "/home/davi/.config/qBittorrent/lockfile"
-IgnorePath "/home/davi/.config/qBittorrent/qBittorrent-data.conf"
-IgnorePath "/home/davi/.config/qBittorrent/qBittorrent.conf"
-IgnorePath "/home/davi/.config/qBittorrent/rss/feeds.json"
-IgnorePath "/home/davi/.config/qBittorrent/rss/storage.lock"
-IgnorePath "/home/davi/.config/qBittorrent/watched_folders.json"
-IgnorePath "/home/davi/.config/qalculate/qalc.history"
-IgnorePath "/home/davi/.config/sourcery/*"
-IgnorePath "/home/davi/.config/user-dirs.dirs"
-IgnorePath "/home/davi/.config/user-dirs.locale"
-IgnorePath "/home/davi/.config/yazi/keymap.toml-*"
-IgnorePath "/home/davi/.copilot/*"
-IgnorePath "/home/davi/.dotnet/*"
-IgnorePath "/home/davi/.gemini/*"
-IgnorePath "/home/davi/.ghcup/*"
-IgnorePath "/home/davi/.gnupg/*"
-IgnorePath "/home/davi/.gradle/*" # Came with Logisim-evolution
-IgnorePath "/home/davi/.java/*"   # Came with Logisim-evolution
-IgnorePath "/home/davi/.local/bin/*"
-IgnorePath "/home/davi/.local/lib"
-IgnorePath "/home/davi/.local/share/Bisq/*"
-IgnorePath "/home/davi/.local/share/Bisq2/*"
-IgnorePath "/home/davi/.local/share/CMakeTools/*"
-IgnorePath "/home/davi/.local/share/Hubstaff/*"
-IgnorePath "/home/davi/.local/share/PrismLauncher/*"
-IgnorePath "/home/davi/.local/share/Steam/*"
-IgnorePath "/home/davi/.local/share/Trash/*"
-IgnorePath "/home/davi/.local/share/Zeal/*"
-IgnorePath "/home/davi/.local/share/applications/mimeinfo.cache"
-IgnorePath "/home/davi/.local/share/applications/netsoft-com.netsoft.hubstaff.desktop"
-IgnorePath "/home/davi/.local/share/applications/userapp-Zen-RNQH92.desktop"
-IgnorePath "/home/davi/.local/share/bluetui/*"
-IgnorePath "/home/davi/.local/share/claude/*"
-IgnorePath "/home/davi/.local/share/easyeffects/*"
-IgnorePath "/home/davi/.local/share/flatpak/*"
-IgnorePath "/home/davi/.local/share/gegl-0.4/plug-ins"
-IgnorePath "/home/davi/.local/share/gvfs-metadata"
-IgnorePath "/home/davi/.local/share/hyprland/*"
-IgnorePath "/home/davi/.local/share/iwctl"
-IgnorePath "/home/davi/.local/share/kotlin"
-IgnorePath "/home/davi/.local/share/kpeople/*"
-IgnorePath "/home/davi/.local/share/kpeoplevcard/*"
-IgnorePath "/home/davi/.local/share/man"
-IgnorePath "/home/davi/.local/share/mime/*"
+
+# Neovim
+IgnorePath "/home/davi/.config/nvim/nvim.log"
+IgnorePath "/home/davi/.config/nvim/spell/*.add.spl" # Compiled from the .add files
 IgnorePath "/home/davi/.local/share/nvim-whatsapp/*"
 IgnorePath "/home/davi/.local/share/nvim/*"
-IgnorePath "/home/davi/.local/share/pipx/*"
-IgnorePath "/home/davi/.local/share/pypoetry/*"
-IgnorePath "/home/davi/.local/share/qBittorrent/BT_backup/*"
-IgnorePath "/home/davi/.local/share/qBittorrent/GeoDB/dbip-country-lite.mmdb"
-IgnorePath "/home/davi/.local/share/qBittorrent/logs/*"
-IgnorePath "/home/davi/.local/share/qBittorrent/rss/articles"
-IgnorePath "/home/davi/.local/share/qalculate/*"
-IgnorePath "/home/davi/.local/share/qmlls/*"
-IgnorePath "/home/davi/.local/share/recently-used.xbel"
-IgnorePath "/home/davi/.local/share/sddm/*"
-IgnorePath "/home/davi/.local/share/sourcery/*"
-IgnorePath "/home/davi/.local/share/torlink/*"
-IgnorePath "/home/davi/.local/share/user-places.xbel"
-IgnorePath "/home/davi/.local/share/user-places.xbel.bak"
-IgnorePath "/home/davi/.local/share/user-places.xbel.tbcache"
-IgnorePath "/home/davi/.local/share/uv"
-IgnorePath "/home/davi/.local/share/virtualenv/*"
-IgnorePath "/home/davi/.local/state/*"
-IgnorePath "/home/davi/.local/state/kdeconnect.appstaterc"
-IgnorePath "/home/davi/.local/state/lazygit/*"
-IgnorePath "/home/davi/.local/state/lesshst"
-IgnorePath "/home/davi/.local/state/nvim/*"
-IgnorePath "/home/davi/.local/state/paru/*"
-IgnorePath "/home/davi/.local/state/pipx/log/*"
-IgnorePath "/home/davi/.local/state/qalculate/qalc.history"
-IgnorePath "/home/davi/.local/state/syncthing/*"
-IgnorePath "/home/davi/.local/state/wireplumber/*"
-IgnorePath "/home/davi/.local/state/yazi/.dds"
-IgnorePath "/home/davi/.m2/*"
-IgnorePath "/home/davi/.mozilla/*"
-IgnorePath "/home/davi/.npm/*"
-IgnorePath "/home/davi/.openjfx"
-IgnorePath "/home/davi/.pki/*"
-IgnorePath "/home/davi/.python_history"
-IgnorePath "/home/davi/.rustup/*"
+
+# Obsidian
+IgnorePath "/home/davi/.config/obsidian/*"
+
+# Prism Launcher and Steam
+IgnorePath "/home/davi/.local/share/PrismLauncher/*"
+IgnorePath "/home/davi/.local/share/Steam/*"
 IgnorePath "/home/davi/.steam/*"
 IgnorePath "/home/davi/.steampath"
 IgnorePath "/home/davi/.steampid"
-IgnorePath "/home/davi/.streamlit/*"
-IgnorePath "/home/davi/.vscode-shared"
-IgnorePath "/home/davi/.vscode/*"
-IgnorePath "/home/davi/.wdm"
-IgnorePath "/home/davi/.wget-hsts"
-IgnorePath "/home/davi/.zen/*"
-IgnorePath "/home/davi/Desktop/*"
-IgnorePath "/home/davi/Documents/*"
-IgnorePath "/home/davi/Downloads"
-IgnorePath "/home/davi/Downloads/*"
-IgnorePath "/home/davi/Games/*"
-IgnorePath "/home/davi/Games/terminal-doom/.git/*"
-IgnorePath "/home/davi/Games/terminal-doom/.gitignore"
-IgnorePath "/home/davi/Games/terminal-doom/.zig-cache/*"
-IgnorePath "/home/davi/Games/terminal-doom/README.md"
-IgnorePath "/home/davi/Games/terminal-doom/build.zig"
-IgnorePath "/home/davi/Games/terminal-doom/build.zig.zon"
-IgnorePath "/home/davi/Games/terminal-doom/doom1.wad"
-IgnorePath "/home/davi/Games/terminal-doom/licenses/*"
-IgnorePath "/home/davi/Games/terminal-doom/sound/*"
-IgnorePath "/home/davi/Games/terminal-doom/src/*"
-IgnorePath "/home/davi/Hubstaff/*"
-IgnorePath "/home/davi/Movies"
-IgnorePath "/home/davi/Movies/*"
-IgnorePath "/home/davi/Music/*"
-IgnorePath "/home/davi/Phone"
-IgnorePath "/home/davi/Pictures/*"
-IgnorePath "/home/davi/Projects/*"
-IgnorePath "/home/davi/Public/*"
-IgnorePath "/home/davi/Templates/*"
-IgnorePath "/home/davi/Videos/*"
-IgnorePath "/home/davi/bin/.git/*"
-IgnorePath "/home/davi/go"
-IgnorePath "/home/davi/nltk_data/*"
-IgnorePath "/usr/lib32/gconv/gconv-modules.cache"
-IgnorePath "/var/lib/logmein-hamachi/*"
-IgnorePath "/var/lib/tor"
+
+# Qalculate (qalculate-gtk.cfg keeps the calculation history)
+IgnorePath "/home/davi/.config/qalculate/qalculate-gtk.cfg"
+IgnorePath "/home/davi/.local/share/qalculate/*"
+
+# SDDM
+IgnorePath "/home/davi/.local/share/sddm/*"
+
+# Subtitle Edit (empty folder left by a subtitle tool)
+IgnorePath "/home/davi/.config/Subtitle\ Edit"
+
+# torlink
+IgnorePath "/home/davi/.local/share/torlink/*"
+
+# Whisper models
+IgnorePath "/home/davi/.local/share/whisper/*"
+
+# zoxide
+IgnorePath "/home/davi/.local/share/zoxide"
 
 # Root
 # ====
 
+# Boot
+# ----
+# Written by grub-install, mkinitcpio, the kernel packages and Windows
 IgnorePath "/boot/EFI/*"
 IgnorePath "/boot/System\ Volume\ Information"
 IgnorePath "/boot/amd-ucode.img"
@@ -281,35 +258,29 @@ IgnorePath "/boot/initramfs-linux-lts.img"
 IgnorePath "/boot/initramfs-linux.img"
 IgnorePath "/boot/vmlinuz-linux"
 IgnorePath "/boot/vmlinuz-linux-lts"
-IgnorePath "/etc/.pwd.lock"
-IgnorePath "/etc/.updated"
-IgnorePath "/etc/adjtime"
-IgnorePath "/etc/audisp"
-IgnorePath "/etc/audisp/*"
-IgnorePath "/etc/audit/"
-IgnorePath "/etc/audit/*"
-IgnorePath "/etc/ca-certificates/*"
-IgnorePath "/etc/cni/*"
-IgnorePath "/etc/cron.d/*"
-IgnorePath "/etc/fonts/*"
+
+# Set up during the Arch installation
+# -----------------------------------
 IgnorePath "/etc/fstab"
+IgnorePath "/etc/hostname"
+IgnorePath "/etc/locale.conf"
+IgnorePath "/etc/locale.gen"
+IgnorePath "/etc/localtime"
+IgnorePath "/etc/mkinitcpio.d/*"
+IgnorePath "/etc/pacman.d/*" # Mirror list and keyring
+IgnorePath "/etc/sudoers"
+IgnorePath "/etc/vconsole.conf"
+
+# Users, groups and keys
+# ----------------------
+IgnorePath "/etc/ca-certificates/*"
 IgnorePath "/etc/group"
 IgnorePath "/etc/group-"
 IgnorePath "/etc/gshadow"
 IgnorePath "/etc/gshadow-"
-IgnorePath "/etc/hostname"
-IgnorePath "/etc/ld.so.cache"
-IgnorePath "/etc/locale.conf"
-IgnorePath "/etc/locale.gen"
-IgnorePath "/etc/localtime"
 IgnorePath "/etc/machine-id"
-IgnorePath "/etc/mkinitcpio.d/*"
-IgnorePath "/etc/os-release"
-IgnorePath "/etc/pacman.d/*"
 IgnorePath "/etc/passwd"
 IgnorePath "/etc/passwd-"
-IgnorePath "/etc/passwd.OLD"
-IgnorePath "/etc/resolv.conf"
 IgnorePath "/etc/shadow"
 IgnorePath "/etc/shadow-"
 IgnorePath "/etc/shells"
@@ -319,26 +290,45 @@ IgnorePath "/etc/subgid"
 IgnorePath "/etc/subgid-"
 IgnorePath "/etc/subuid"
 IgnorePath "/etc/subuid-"
-IgnorePath "/etc/sudoers"
 IgnorePath "/etc/userdb"
-IgnorePath "/etc/vconsole.conf"
-IgnorePath "/opt/containerd/*"
-IgnorePath "/swap/*"
-IgnorePath "/swap"
-IgnorePath "/home/davi/.config/mpv/.git"
-IgnorePath "/usr/bin/*"
-IgnorePath "/usr/lib/*"
-IgnorePath "/usr/share/applications/mimeinfo.cache"
+
+# Generated files and caches
+# --------------------------
+IgnorePath "/etc/.pwd.lock"
+IgnorePath "/etc/.updated"
+IgnorePath "/etc/adjtime"
+IgnorePath "/etc/fonts/*" # Links made by fontconfig
+IgnorePath "/etc/ld.so.cache"
+IgnorePath "/etc/os-release"
+IgnorePath "/etc/resolv.conf"
+IgnorePath "/etc/tpm2-tss/fapi-profiles/*"
+IgnorePath "/usr/lib32/gconv/gconv-modules.cache"
 IgnorePath "/usr/share/applications/intent.cache"
-# Changed by VS Code's own updates
-IgnorePath "/usr/share/code/*"
+IgnorePath "/usr/share/applications/mimeinfo.cache"
 IgnorePath "/usr/share/glib-2.0/*"
-IgnorePath "/usr/share/grub/*"
 IgnorePath "/usr/share/icons/*"
 IgnorePath "/usr/share/info/*"
 IgnorePath "/usr/share/mime/*"
 IgnorePath "/var/.updated"
 IgnorePath "/var/db/*"
+
+# Changed outside pacman
+# ----------------------
+# npm global packages, GHC package registry, DKMS modules, the default Java,
+# and the minegrub theme (its update service rewrites its own files)
+IgnorePath "/usr/bin/*"
+IgnorePath "/usr/lib/*"
+IgnorePath "/usr/share/grub/*"
+
+# Services' data and state
+# ------------------------
+IgnorePath "/etc/audisp"
+IgnorePath "/etc/audisp/*"
+IgnorePath "/etc/audit/*"
+IgnorePath "/etc/cni/*"
+IgnorePath "/opt/containerd/*"
+IgnorePath "/swap"
+IgnorePath "/swap/*"
 IgnorePath "/var/lib/bluetooth/*"
 IgnorePath "/var/lib/containerd/*"
 IgnorePath "/var/lib/dbus/*"
@@ -351,9 +341,7 @@ IgnorePath "/var/lib/machines"
 IgnorePath "/var/lib/os-prober/*"
 IgnorePath "/var/lib/pacman/*"
 IgnorePath "/var/lib/portables"
-IgnorePath "/var/lib/postgres/*"
 IgnorePath "/var/lib/private"
-IgnorePath "/var/lib/qbittorrent"
 IgnorePath "/var/lib/sbctl/*"
 IgnorePath "/var/lib/sddm/*"
 IgnorePath "/var/lib/systemd/*"

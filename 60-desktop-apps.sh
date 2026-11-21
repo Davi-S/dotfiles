@@ -17,7 +17,6 @@ AddPackage xdg-terminal-exec # Proposal for XDG Default Terminal Execution Speci
 # Scientific calculator with gui
 AddPackage qalculate-gtk # GTK frontend for libqalculate
 CopyFile /home/davi/.config/qalculate/qalc.cfg '' davi davi
-CopyFile /home/davi/.config/qalculate/qalculate-gtk.cfg '' davi davi
 SetFileProperty /home/davi/.config/qalculate group davi
 SetFileProperty /home/davi/.config/qalculate owner davi
 
@@ -57,12 +56,10 @@ CopyFile /home/davi/.config/mpv/script-opts/modernx.conf '' davi davi
 CopyFile /home/davi/.config/mpv/script-opts/thumbfast.conf '' davi davi
 CopyFile /home/davi/.config/mpv/scripts/autosub.lua '' davi davi
 CopyFile /home/davi/.config/mpv/update.sh 755 davi davi
-CopyFile /home/davi/.config/mpv/vendor/ModernX/.git '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/ModernX/README.md '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/ModernX/fluent-system-icons.ttf '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/ModernX/modernx.lua '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/ModernX/preview.png '' davi davi
-CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/.git '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/.gitignore '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/LICENSE '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/README.md '' davi davi
@@ -71,7 +68,6 @@ CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/helpers.lua '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/main.lua '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/menu.lua '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/autosubsync-mpv/subtitle.lua '' davi davi
-CopyFile /home/davi/.config/mpv/vendor/thumbfast/.git '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/thumbfast/LICENSE '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/thumbfast/README.md '' davi davi
 CopyFile /home/davi/.config/mpv/vendor/thumbfast/thumbfast.conf '' davi davi

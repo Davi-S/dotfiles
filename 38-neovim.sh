@@ -36,9 +36,7 @@ CopyFile /home/davi/.config/nvim/lua/plugins/unicode-highlight.lua '' davi davi
 CopyFile /home/davi/.config/nvim/lua/plugins_helpers/colorscheme_helper.lua '' davi davi
 CopyFile /home/davi/.config/nvim/lua/plugins_helpers/lsp_helper.lua '' davi davi
 CopyFile /home/davi/.config/nvim/lua/plugins_helpers/nvim-obsidian_helper.lua '' davi davi
-CopyFile /home/davi/.config/nvim/nvim-pack-lock.json '' davi davi
 CopyFile /home/davi/.config/nvim/spell/en.utf-8.add '' davi davi
-CopyFile /home/davi/.config/nvim/spell/en.utf-8.add.spl '' davi davi
 CopyFile /home/davi/.config/nvim/spell/pt.utf-8.spl '' davi davi
 SetFileProperty /home/davi/.config/nvim group davi
 SetFileProperty /home/davi/.config/nvim owner davi
