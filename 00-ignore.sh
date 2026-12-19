@@ -104,10 +104,8 @@ IgnorePath "/home/davi/.wget-hsts"
 # -----------------
 # Toolchains, package caches and programs installed outside pacman
 IgnorePath "/home/davi/.cargo/*"
-IgnorePath "/home/davi/.config/ghc/ghci_history"
 IgnorePath "/home/davi/.config/go"
 IgnorePath "/home/davi/.dotnet/*"
-IgnorePath "/home/davi/.ghcup/*"
 IgnorePath "/home/davi/.java/*" # Java font cache
 IgnorePath "/home/davi/.local/bin/*" # pip, pipx and Claude Code executables
 IgnorePath "/home/davi/.local/lib"
@@ -311,8 +309,8 @@ IgnorePath "/var/db/*"
 
 # Changed outside pacman
 # ----------------------
-# npm global packages, GHC package registry, DKMS modules, the default Java,
-# and the minegrub theme (its update service rewrites its own files)
+# npm global packages, DKMS modules, the default Java, and the minegrub theme
+# (its update service rewrites its own files)
 IgnorePath "/usr/bin/*"
 IgnorePath "/usr/lib/*"
 IgnorePath "/usr/share/grub/*"

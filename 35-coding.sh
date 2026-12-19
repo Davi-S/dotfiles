@@ -42,10 +42,6 @@ AddPackage stylua # Deterministic code formatter for Lua
 # AI for coding
 AddPackage --foreign claude-code # An agentic coding tool that lives in your terminal
 
-# Haskell
-AddPackage --foreign ghcup-hs-bin # an installer for the general purpose language Haskell
-AddPackage ghc # The Glasgow Haskell Compiler
-
 # Shell tools 
 AddPackage bats # Bash Automated Testing System
 AddPackage shfmt # Format shell programs
