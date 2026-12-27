@@ -40,7 +40,6 @@ ignore_paths=(
 # This repository is public. Files with passwords, private keys or login tokens
 # are never tracked (Wi-Fi passwords are the exception, on purpose). Back them
 # up somewhere private (e.g. a password manager).
-IgnorePath "/home/davi/.config/jftui/settings"
 IgnorePath "/home/davi/.config/rclone/rclone.conf"
 IgnorePath "/home/davi/.ssh/colosso_deploy"
 IgnorePath "/home/davi/.ssh/id_ed25519"
@@ -75,7 +74,7 @@ IgnorePath "/home/davi/.local/share/applications/claude-code-url-handler.desktop
 IgnorePath "/home/davi/Documents/*"
 IgnorePath "/home/davi/Downloads"
 IgnorePath "/home/davi/Games/*"
-IgnorePath "/home/davi/Movies"
+IgnorePath "/home/davi/Movies/*"
 IgnorePath "/home/davi/Phone" # Mount point of the phone
 IgnorePath "/home/davi/Pictures/*"
 IgnorePath "/home/davi/.local/share/Trash/*"
@@ -185,13 +184,6 @@ IgnorePath "/home/davi/.local/share/hyprland/*"
 
 # iwd
 IgnorePath "/home/davi/.local/share/iwctl"
-
-# Jellyfin (.NET data protection keys, task state, defaults it rewrites, library data)
-IgnorePath "/home/davi/.aspnet"
-IgnorePath "/home/davi/.config/jellyfin/.jellyfin-config"
-IgnorePath "/home/davi/.config/jellyfin/ScheduledTasks"
-IgnorePath "/home/davi/.config/jellyfin/logging.default.json"
-IgnorePath "/home/davi/.local/share/jellyfin"
 
 # KDE Connect (pairing keys)
 IgnorePath "/home/davi/.config/kdeconnect/*"

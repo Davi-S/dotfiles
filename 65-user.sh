@@ -89,8 +89,3 @@ CopyFile /etc/UPower/UPower.conf.d/50-battery-action.conf
 
 # To make the mvi the default app for opening images
 CopyFile /home/davi/.local/share/applications/mvi.desktop '' davi davi
-
-# The `jf` script files new torlink downloads with mnamer,
-# starts the Jellyfin server, opens jftui and stops the server
-# when jftui closes
-CopyFile /home/davi/bin/jf 755 davi davi
